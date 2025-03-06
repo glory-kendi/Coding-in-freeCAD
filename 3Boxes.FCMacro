@@ -1,0 +1,23 @@
+import FreeCAD, Part
+from FreeCAD import Base
+
+def create_box_with_holes(length, width, height, hole_radius, hole_positions):
+    box = Part.makeBox(length, width, height)
+    for pos in hole_positions:
+        hole = Part.makeCylinder(hole_radius, height, Base.Vector(pos[0], pos[1], 0))
+        box = box.cut(hole)
+    return box
+
+length = 60
+width = 60
+height = 20
+hole_radius = 4
+hole_positions = [(20, 20), (40, 40)]
+
+doc = FreeCAD.newDocument("3Boxes")
+for i in range(3):
+    box = create_box_with_holes(length, width, height, hole_radius, hole_positions)
+    box.Placement = Base.Placement(Base.Vector(i * 60, 0, 0), Base.Rotation(0, 0, 0))
+    Part.show(box)
+
+doc.recompute()
